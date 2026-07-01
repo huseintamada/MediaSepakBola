@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Dives – Narratively</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; color: #222; background: #fff; line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ─── VARIABLES ─── */
+    :root {
+      --red:     #e63022;
+      --black:   #111;
+      --gray:    #888;
+      --border:  #e0e0e0;
+      --bg-light:#f4f4f4;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans:  'Source Sans 3', sans-serif;
+      --radius: 2px;
+      --transition: 0.18s ease;
+    }
+
+    /* ══════════════════════════════════
+       TOP BAR
+    ══════════════════════════════════ */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 52px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 200;
+    }
+
+    /* Left: avatar */
+    .top-bar-left .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c0392b, #8e44ad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+
+    /* Center: logo */
+    .top-bar-center .logo {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    /* Right: actions */
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity var(--transition);
+    }
+    .icon-btn:hover { opacity: 0.6; }
+    .btn-subscribe {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background var(--transition);
+    }
+    .btn-subscribe:hover { background: #c0251a; }
+    .btn-signin {
+      background: none;
+      border: none;
+      font-size: 0.85rem;
+      color: var(--black);
+      font-weight: 400;
+    }
+    .btn-signin:hover { text-decoration: underline; }
+
+    /* ══════════════════════════════════
+       PRIMARY NAV
+    ══════════════════════════════════ */
+    .primary-nav {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .primary-nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .primary-nav ul::-webkit-scrollbar { display: none; }
+    .primary-nav li a {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 12px 16px;
+      color: #444;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .primary-nav li a:hover { color: var(--black); }
+    .primary-nav li.active a {
+      color: var(--black);
+      border-bottom-color: var(--black);
+      font-weight: 700;
+    }
+
+    /* ══════════════════════════════════
+       PROGRAM HERO
+    ══════════════════════════════════ */
+    .program-hero {
+      text-align: center;
+      padding: 40px 24px 32px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .program-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,.18);
+      position: relative;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #533483 100%);
+    }
+    .program-icon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(138,43,226,.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 60%, rgba(30,144,255,.3) 0%, transparent 50%);
+    }
+    .program-icon-label {
+      position: absolute;
+      bottom: 8px;
+      left: 0; right: 0;
+      font-size: 0.42rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fff;
+      text-align: center;
+      line-height: 1.2;
+      z-index: 1;
+      padding: 0 4px;
+      text-shadow: 0 1px 3px rgba(0,0,0,.6);
+    }
+    .program-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .program-desc {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.6;
+    }
+    .program-divider {
+      width: 100%;
+      max-width: 540px;
+      height: 1px;
+      background: var(--border);
+      margin: 28px auto 0;
+    }
+
+    /* ══════════════════════════════════
+       FILTER TABS + SEARCH
+    ══════════════════════════════════ */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 18px 24px 0;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 2px;
+    }
+    .tab-btn {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 6px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #555;
+      border-radius: 20px;
+      transition: all var(--transition);
+    }
+    .tab-btn:first-child { border-radius: 20px 0 0 20px; border-right: none; }
+    .tab-btn:last-child  { border-radius: 0 20px 20px 0; border-left: none; }
+    .tab-btn:not(:first-child):not(:last-child) { border-radius: 0; border-right: none; }
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: #f0f0f0;
+      color: var(--black);
+    }
+    .tab-btn.active {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+    .search-icon-btn {
+      background: none;
+      border: none;
+      color: #555;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      border-radius: 50%;
+      transition: background var(--transition);
+    }
+    .search-icon-btn:hover { background: var(--bg-light); }
+
+    /* ══════════════════════════════════
+       ARTICLES GRID
+    ══════════════════════════════════ */
+    .articles-section {
+      max-width: 840px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 22px;
+    }
+
+    /* ─── Article Card ─── */
+    .article-card { display: flex; flex-direction: column; }
+    .article-card:hover .card-thumb-inner { transform: scale(1.03); }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      position: relative;
+      background: #ddd;
+    }
+    .card-thumb-inner {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.35s ease;
+    }
+
+    /* Individual card image colours / textures */
+    .thumb-1 { background: linear-gradient(160deg, #1b4332 0%, #2d6a4f 35%, #40916c 60%, #6a0572 100%);
+      display: flex; align-items: center; justify-content: center; }
+    .thumb-1 .card-text-overlay {
+      font-size: 0.68rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #fff; text-align: center; line-height: 1.3;
+      padding: 12px; text-shadow: 0 2px 6px rgba(0,0,0,.5);
+    }
+    .thumb-2 { background: linear-gradient(135deg, #d4a5a5 0%, #c87941 40%, #8b4513 70%, #d4c4a8 100%); }
+    .thumb-3 { background: radial-gradient(ellipse at 50% 30%, #b8860b 0%, #8b6914 30%, #4a3728 60%, #2d1810 100%); }
+    .thumb-4 { background: linear-gradient(135deg, #7b9ea6 0%, #5a7a8a 30%, #3d5a6b 60%, #c4a882 85%, #8b7355 100%); }
+    .thumb-5 { background: linear-gradient(160deg, #7ab4c4 0%, #4a8fa0 30%, #2d6878 55%, #c4b090 80%, #8b7a58 100%); }
+    .thumb-6 { background: linear-gradient(135deg, #e8e0d0 0%, #d4c4a8 20%, #c4b090 40%, #8b7355 70%, #5a4a38 100%); }
+    .thumb-7 { background: radial-gradient(ellipse at 40% 50%, #c4784a 0%, #8b4513 35%, #5a2d0c 60%, #3d1c08 100%); }
+    .thumb-8 { background: linear-gradient(160deg, #7ab4d4 0%, #5a94b4 25%, #3a7494 50%, #4a6878 75%, #2d4858 100%); }
+    .thumb-9 { background: linear-gradient(135deg, #c84b2d 0%, #e63022 25%, #d4c090 50%, #8b7040 70%, #5a4820 100%); }
+
+    .card-body { flex: 1; display: flex; flex-direction: column; }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--black);
+      margin-bottom: 6px;
+      transition: color var(--transition);
+    }
+    .article-card:hover .card-title { color: var(--red); }
+    .card-excerpt {
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .meta-icon {
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+    }
+    .meta-text {
+      font-size: 0.68rem;
+      color: var(--gray);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .meta-dot { color: var(--gray); font-size: 0.6rem; }
+
+    /* ══════════════════════════════════
+       SEE ALL BUTTON
+    ══════════════════════════════════ */
+    .see-all-wrap {
+      max-width: 840px;
+      margin: 32px auto 0;
+      padding: 0 24px 56px;
+    }
+    .btn-see-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      border: 1.5px solid var(--black);
+      background: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--black);
+      border-radius: var(--radius);
+      transition: background var(--transition), color var(--transition);
+    }
+    .btn-see-all:hover {
+      background: var(--black);
+      color: #fff;
+    }
+    .btn-see-all svg { width: 14px; height: 14px; }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    footer {
+      background: var(--bg-light);
+      border-top: 1px solid var(--border);
+      padding: 28px 24px 20px;
+      text-align: center;
+    }
+    .footer-legal {
+      font-size: 0.72rem;
+      color: var(--gray);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .footer-legal a {
+      color: var(--gray);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .footer-legal a:hover { color: var(--black); }
+    .footer-legal span { color: #bbb; }
+    .footer-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .btn-footer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--black);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .btn-footer-cta:hover { border-color: #aaa; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .footer-tagline {
+      font-size: 0.72rem;
+      color: var(--gray);
+    }
+    .footer-tagline a { color: var(--gray); text-decoration: underline; text-underline-offset: 2px; }
+    .footer-tagline a:hover { color: var(--black); }
+
+    /* ══════════════════════════════════
+       RESPONSIVE — Tablet ≤ 768px
+    ══════════════════════════════════ */
+    @media (max-width: 768px) {
+
+      /* Top bar */
+      .top-bar { padding: 0 16px; }
+      .btn-signin { display: none; }
+      .top-bar-center .logo { font-size: 1.3rem; }
+
+      /* Nav */
+      .primary-nav ul { justify-content: flex-start; padding: 0 10px; }
+      .primary-nav li a { padding: 10px 12px; font-size: 0.75rem; }
+
+      /* Program hero */
+      .program-hero { padding: 28px 20px 24px; }
+      .program-title { font-size: 1.75rem; }
+      .program-icon { width: 62px; height: 62px; }
+
+      /* Filter */
+      .filter-bar { padding: 16px 20px 0; }
+
+      /* Grid → 2 col */
+      .articles-section { padding: 0 20px; }
+      .articles-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
+      .card-title { font-size: 0.95rem; }
+
+      /* See all */
+      .see-all-wrap { padding: 0 20px 44px; }
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVE — Mobile ≤ 480px
+    ══════════════════════════════════ */
+    @media (max-width: 480px) {
+
+      /* Top bar */
+      .top-bar { height: 48px; padding: 0 14px; gap: 8px; }
+      .top-bar-center .logo { font-size: 1.15rem; }
+      .btn-subscribe { padding: 7px 12px; font-size: 0.7rem; }
+      /* Hide share icon on very small */
+      .top-bar-right .icon-btn:first-child { display: none; }
+
+      /* Nav */
+      .primary-nav li a { padding: 9px 10px; font-size: 0.7rem; }
+
+      /* Program hero */
+      .program-hero { padding: 22px 16px 20px; }
+      .program-title { font-size: 1.45rem; }
+      .program-desc { font-size: 0.87rem; }
+      .program-icon { width: 56px; height: 56px; border-radius: 11px; margin-bottom: 12px; }
+
+      /* Filter */
+      .filter-bar { padding: 14px 16px 0; }
+      .tab-btn { padding: 5px 14px; font-size: 0.78rem; }
+
+      /* Grid → 1 col */
+      .articles-section { padding: 0 16px; margin-top: 18px; }
+      .articles-grid { grid-template-columns: 1fr; gap: 24px; }
+      .card-thumb { aspect-ratio: 16/9; }
+      .card-title { font-size: 1rem; }
+      .card-excerpt { -webkit-line-clamp: 3; }
+
+      /* See all */
+      .see-all-wrap { padding: 0 16px 40px; margin-top: 24px; }
+
+      /* Footer */
+      .footer-ctas { gap: 8px; }
+      .btn-footer-cta { padding: 7px 14px; font-size: 0.75rem; }
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVE — Extra small ≤ 360px
+    ══════════════════════════════════ */
+    @media (max-width: 360px) {
+      .top-bar-center .logo { font-size: 1rem; }
+      .program-title { font-size: 1.25rem; }
+      .tab-btn { padding: 5px 10px; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Top Bar ── -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar-left">
+      <div class="avatar" aria-label="User avatar">N</div>
+    </div>
+
+    <div class="top-bar-center">
+      <a href="#" class="logo">narratively</a>
+    </div>
+
+    <div class="top-bar-right">
+      <!-- Search -->
+      <button class="icon-btn" aria-label="Search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+      <!-- Share -->
+      <button class="icon-btn" aria-label="Share">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          <polyline points="16 6 12 2 8 6"/>
+          <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+      </button>
+      <button class="btn-subscribe">Subscribe</button>
+      <button class="btn-signin">Sign in</button>
+    </div>
+  </header>
+
+  <!-- ── Primary Nav ── -->
+  <nav class="primary-nav" aria-label="Primary navigation">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li class="active"><a href="#">Deep Dives</a></li>
+      <li><a href="#">Memoir</a></li>
+      <li><a href="#">Secret Lives</a></li>
+      <li><a href="#">Greatest Hits</a></li>
+      <li><a href="#">Pitch Us</a></li>
+      <li><a href="#">Academy</a></li>
+      <li><a href="#">Archive</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ── Program Hero ── -->
+    <section class="program-hero" aria-labelledby="program-title">
+      <div class="program-icon" aria-hidden="true">
+        <span class="program-icon-label">Deep<br>Dives</span>
+      </div>
+      <h1 class="program-title" id="program-title">Esai</h1>
+      <p class="program-desc">Our biggest, most ambitious, exciting and dramatic feature stories.</p>
+      <div class="program-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- ── Filter Bar ── -->
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="Sort articles">
+        <button class="tab-btn active" role="tab" aria-selected="true">Latest</button>
+        <button class="tab-btn" role="tab" aria-selected="false">Top</button>
+        <button class="tab-btn" role="tab" aria-selected="false">Discussions</button>
+      </div>
+      <button class="search-icon-btn" aria-label="Search articles">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ── Articles Grid ── -->
+    <section class="articles-section" aria-label="Deep Dives articles">
+      <ul class="articles-grid">
+
+        <!-- Card 1 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-1">
+                <div class="card-text-overlay">Animal Instincts:<br>The Apocalypse on Saint Vincent</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">Animal Instincts: The Apocalypse on Saint Vincent</a></h2>
+              <p class="card-excerpt">In the aftermath of a volcanic eruption on…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Jun 14, 2024</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Kim Johnson</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Card 2 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-2"></div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">The Father-and-Son Fishing Trip From Hell</a></h2>
+              <p class="card-excerpt">They planned an idyllic Sunday catching…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Jan 31</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Evan Lubofsky</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Card 3 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-3"></div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">A Missing Child of the 1980s, All Grown Up</a></h2>
+              <p class="card-excerpt">Scott Rankin's father hatched an elaborate…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Sep 5, 2025</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Paul C. Robb</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Card 4 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-4"></div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">Story Update: "The Lost Prince of Yacht Rock" Finally Gets His Encore</a></h2>
+              <p class="card-excerpt">In 1978 he was music's next big thing. The…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Apr 29, 2025</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Brendan Spiegel</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Card 5 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-5"></div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">The Real Story of Black Martha's Vineyard</a></h2>
+              <p class="card-excerpt">Beyond the beautiful beaches and glitzy…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Jan 20, 2025</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Genelle Levy</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Card 6 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-6"></div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">America's Most Flamboyant Private Eye and the 8,000-Mile Manhunt</a></h2>
+              <p class="card-excerpt">Jay J. Armes is a legendary and…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Jan 18, 2025</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Dylan Taylor-Lehman</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Card 7 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-7"></div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">The Acrobatic Immigrant Who Invented Pilates in a Prisoner of War Camp</a></h2>
+              <p class="card-excerpt">Interned during WWI, circus entertainer…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Jan 15, 2025</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Jacob Pagano</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Card 8 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-8"></div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">Her Best Friend Was Her Secret Stalker</a></h2>
+              <p class="card-excerpt">A 19-year-old student was inundated with…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Jan 7, 2025</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Amira Aleem</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Card 9 -->
+        <li>
+          <article class="article-card">
+            <div class="card-thumb">
+              <div class="card-thumb-inner thumb-9"></div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><a href="#">Legend of Lucchino: The Man Who Took On the Mob, Part I</a></h2>
+              <p class="card-excerpt">In booming Pennsylvania coal country…</p>
+              <div class="card-meta">
+                <span class="meta-icon">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="meta-text">Dec 10, 2024</span>
+                <span class="meta-dot">·</span>
+                <span class="meta-text">Vinnie Rotondaro</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- ── See All ── -->
+    <div class="see-all-wrap">
+      <button class="btn-see-all">
+        See all
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer role="contentinfo">
+    <p class="footer-legal">
+      <span>© 2026 Narratively, Inc.</span>
+      <span>›</span>
+      <a href="#">Privacy</a>
+      <span>›</span>
+      <a href="#">Terms</a>
+      <span>›</span>
+      <a href="#">Collection notice</a>
+    </p>
+    <div class="footer-ctas">
+      <button class="btn-footer-cta">
+        <span>📬</span> Start your Substack
+      </button>
+      <button class="btn-footer-cta">Get the app</button>
+    </div>
+    <p class="footer-tagline">
+      <a href="#">Substack</a> is the home for great culture
+    </p>
+  </footer>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      });
+    });
+  </script>
+</body>
+</html>
